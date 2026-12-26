@@ -6,7 +6,16 @@ import SiteHeader from '../components/SiteHeader.astro';
 
 import repos from "../repos.json";
 const projectRepos = repos.filter(r => r.name !== "qw-tools.github.io");
-projectRepos.sort((a,b) => a.name.localeCompare(b.name));
+// tools hosted in this repo (see /public)
+const localTools = [
+    {
+        name: "gfx.wad",
+        description: "Gallery of QuakeWorld gfx.wad files (HUD, fonts, numbers, crosshairs).",
+        homepage: "/gfx.wad/",
+    },
+];
+const projects = [...projectRepos, ...localTools];
+projects.sort((a,b) => a.name.localeCompare(b.name));
 const projectIcons = {
     servers: "info",
     "recent-demos": "play_circle_filled",
@@ -15,6 +24,7 @@ const projectIcons = {
     "charset": "font_download",
     "resources": "format_list_bulleted",
     "simple-items": "category",
+    "gfx.wad": "category",
 };
 
 ---
@@ -28,8 +38,8 @@ const projectIcons = {
         <div class="container fadeIn mb-8">
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                 {
-                projectRepos.map((r) => (
-                <Card title={r.name} body={r.description} href={r.homepage} icon={projectIcons[r.name]} />
+                projects.map((r) => (
+                <Card title={r.name} body={r.description} href={r.homepage} icon={projectIcons[r.name]} screenshot={`/screenshots/${r.name}.png`} />
                 ))
                 }
             </div>

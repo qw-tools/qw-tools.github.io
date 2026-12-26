@@ -4,9 +4,10 @@ title: string;
 body: string;
 href: string;
 icon: string;
+screenshot: string;
 }
 
-const { href, title, body, icon } = Astro.props;
+const { href, title, body, icon, screenshot } = Astro.props;
 ---
 
 <a href={href} class="block px-5 py-4 md:rounded-md bg-white border border-gray-300 shadow hover:bg-sky-50">
@@ -16,4 +17,5 @@ const { href, title, body, icon } = Astro.props;
         <span>&rarr;</span>
     </h2>
     <div class="text-gray-700">{body}</div>
+    <img src={screenshot} alt={`Screenshot of ${title}`} width="800" height="600" loading="lazy" class="mt-4 w-full h-auto rounded border border-gray-300" />
 </a>
